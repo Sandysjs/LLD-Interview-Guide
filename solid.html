@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LLD Masterclass — Complete Interview Prep</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --surface2: #22263a;
+    --border: #2e3248;
+    --border2: #3d4260;
+    --text: #e8eaf0;
+    --muted: #8b90a8;
+    --accent: #7c6fff;
+    --accent2: #5b9eff;
+    --green: #4ade80;
+    --amber: #fbbf24;
+    --red: #f87171;
+    --pink: #f472b6;
+    --teal: #2dd4bf;
+    --radius: 10px;
+    --font: 'Segoe UI', system-ui, sans-serif;
+    --mono: 'Fira Code', 'Cascadia Code', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 15px; line-height: 1.7; }
+
+  /* Layout */
+  .sidebar { position: fixed; top: 0; left: 0; width: 260px; height: 100vh; background: var(--surface); border-right: 1px solid var(--border); overflow-y: auto; z-index: 100; }
+  .main { margin-left: 260px; padding: 2rem 2.5rem; max-width: 960px; }
+  @media (max-width: 900px) { .sidebar { display: none; } .main { margin-left: 0; padding: 1rem; } }
+
+  /* Sidebar */
+  .sidebar-header { padding: 1.2rem 1rem; border-bottom: 1px solid var(--border); }
+  .sidebar-header h1 { font-size: 14px; font-weight: 600; color: var(--accent); letter-spacing: 0.04em; }
+  .sidebar-header p { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .nav-section { padding: 0.5rem 0; }
+  .nav-label { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; color: var(--muted); padding: 0.5rem 1rem 0.25rem; text-transform: uppercase; }
+  .nav-item { display: block; padding: 0.45rem 1rem; font-size: 13px; color: var(--muted); cursor: pointer; border-left: 2px solid transparent; transition: all 0.15s; text-decoration: none; }
+  .nav-item:hover { color: var(--text); background: var(--surface2); }
+  .nav-item.active { color: var(--accent); border-left-color: var(--accent); background: rgba(124,111,255,0.08); }
+  .progress-bar { height: 2px; background: var(--border); margin: 0 1rem; border-radius: 2px; }
+  .progress-fill { height: 100%; background: var(--accent); border-radius: 2px; transition: width 0.3s; }
+
+  /* Sections */
+  .section { padding: 2.5rem 0; border-bottom: 1px solid var(--border); }
+  .section:last-child { border-bottom: none; }
+  .section-badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; margin-bottom: 10px; letter-spacing: 0.04em; }
+  .badge-must { background: rgba(248,113,113,0.15); color: var(--red); }
+  .badge-key { background: rgba(251,191,36,0.15); color: var(--amber); }
+  .badge-plus { background: rgba(74,222,128,0.15); color: var(--green); }
+  .section h2 { font-size: 24px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .section .tagline { color: var(--muted); font-size: 14px; margin-bottom: 1.5rem; }
+
+  /* Cards */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+  .card-title { font-size: 15px; font-weight: 600; color: var(--accent); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 8px; }
+  .card-title .icon { font-size: 18px; }
+  .card p { color: var(--muted); font-size: 14px; margin-bottom: 0.5rem; }
+  .card ul { padding-left: 1.2rem; color: var(--muted); font-size: 14px; }
+  .card ul li { margin-bottom: 4px; }
+
+  /* Code blocks */
+  pre { background: #12141e; border: 1px solid var(--border); border-radius: 8px; padding: 1.2rem 1.4rem; overflow-x: auto; font-family: var(--mono); font-size: 13px; line-height: 1.7; margin: 1rem 0; }
+  .kw { color: #c792ea; } .cl { color: #82aaff; } .fn { color: #82b1ff; } .st { color: #c3e88d; } .cm { color: #546e7a; } .nm { color: #f78c6c; } .kv { color: #89ddff; }
+
+  /* Concept boxes */
+  .concept-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .concept { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.2rem; }
+  .concept h4 { font-size: 14px; font-weight: 600; color: var(--accent2); margin-bottom: 6px; }
+  .concept p { font-size: 13px; color: var(--muted); }
+
+  /* Pattern cards */
+  .pattern-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .pattern { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem; }
+  .pattern .p-name { font-size: 14px; font-weight: 600; color: var(--pink); }
+  .pattern .p-type { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+  .pattern .p-desc { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .pattern .p-use { font-size: 12px; color: var(--green); font-style: italic; }
+
+  /* Problem cards */
+  .problem { background: var(--surface); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 1rem 1.2rem; margin-bottom: 1rem; }
+  .problem .prob-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .problem .prob-entities { font-size: 12px; color: var(--teal); margin-bottom: 6px; }
+  .problem .prob-pattern { font-size: 12px; color: var(--amber); }
+
+  /* Approach steps */
+  .steps { counter-reset: step; }
+  .step { display: flex; gap: 1rem; margin-bottom: 1rem; align-items: flex-start; }
+  .step-num { min-width: 32px; height: 32px; border-radius: 50%; background: rgba(124,111,255,0.15); border: 1px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: var(--accent); }
+  .step-body h4 { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .step-body p { font-size: 13px; color: var(--muted); }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 4px; margin-bottom: 1rem; flex-wrap: wrap; }
+  .tab { padding: 6px 14px; border-radius: 6px; font-size: 13px; cursor: pointer; border: 1px solid var(--border); color: var(--muted); background: transparent; transition: all 0.15s; }
+  .tab.active { background: var(--accent); color: white; border-color: var(--accent); }
+
+  /* Table */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 1rem 0; }
+  th { text-align: left; padding: 10px 12px; background: var(--surface2); color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 1px solid var(--border); }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--border); color: var(--muted); vertical-align: top; }
+  td:first-child { color: var(--text); font-weight: 500; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* Tip box */
+  .tip { background: rgba(124,111,255,0.08); border: 1px solid rgba(124,111,255,0.25); border-radius: 8px; padding: 1rem 1.2rem; margin: 1rem 0; }
+  .tip .tip-label { font-size: 11px; font-weight: 600; color: var(--accent); letter-spacing: 0.06em; margin-bottom: 4px; }
+  .tip p { font-size: 13px; color: var(--muted); }
+
+  /* Warn box */
+  .warn { background: rgba(251,191,36,0.08); border: 1px solid rgba(251,191,36,0.25); border-radius: 8px; padding: 1rem 1.2rem; margin: 1rem 0; }
+  .warn .warn-label { font-size: 11px; font-weight: 600; color: var(--amber); letter-spacing: 0.06em; margin-bottom: 4px; }
+  .warn p { font-size: 13px; color: var(--muted); }
+
+  /* Header */
+  .hero { padding: 2rem 0 1.5rem; border-bottom: 1px solid var(--border); margin-bottom: 0.5rem; }
+  .hero h1 { font-size: 32px; font-weight: 800; background: linear-gradient(135deg, var(--accent), var(--accent2), var(--teal)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero p { color: var(--muted); font-size: 16px; margin-top: 6px; }
+  .hero .meta { display: flex; gap: 1.5rem; margin-top: 12px; flex-wrap: wrap; }
+  .hero .meta span { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 4px; }
+  .hero .meta .dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+
+  /* SOLID visual */
+  .solid-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 1rem 0; }
+  @media (max-width: 700px) { .solid-grid { grid-template-columns: 1fr 1fr; } }
+  .solid-box { border-radius: 8px; padding: 1rem; text-align: center; }
+  .solid-letter { font-size: 28px; font-weight: 800; }
+  .solid-name { font-size: 10px; font-weight: 600; letter-spacing: 0.04em; margin-top: 4px; }
+
+  /* UML */
+  .uml-box { background: var(--surface2); border: 1px solid var(--border2); border-radius: 6px; font-family: var(--mono); font-size: 13px; display: inline-block; min-width: 200px; }
+  .uml-title { background: var(--surface); padding: 8px 12px; border-bottom: 1px solid var(--border2); font-weight: 600; color: var(--accent2); text-align: center; border-radius: 6px 6px 0 0; }
+  .uml-section { padding: 6px 12px; border-bottom: 1px solid var(--border); color: var(--muted); }
+  .uml-section:last-child { border-bottom: none; }
+  .uml-row { padding: 2px 0; }
+  .uml-sign { color: var(--green); }
+  .uml-neg { color: var(--red); }
+  .uml-prot { color: var(--amber); }
+
+  /* Progress tracker */
+  .progress-tracker { position: fixed; top: 0; left: 260px; right: 0; height: 3px; background: var(--border); z-index: 200; }
+  .progress-tracker-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--teal)); transition: width 0.2s; }
+  @media (max-width: 900px) { .progress-tracker { left: 0; } }
+
+  h3 { font-size: 18px; font-weight: 600; color: var(--text); margin: 1.5rem 0 0.75rem; }
+  strong { color: var(--text); }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+  .tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 4px; border: 1px solid var(--border2); color: var(--muted); margin: 2px; }
+</style>
+</head>
+<body>
+
+<div class="progress-tracker"><div class="progress-tracker-fill" id="prog" style="width:0%"></div></div>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-header">
+    <h1>LLD MASTERCLASS</h1>
+    <p>Complete interview preparation</p>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Must Know</div>
+    <a class="nav-item" onclick="scrollTo('solid')">① SOLID Principles</a>
+    <a class="nav-item" onclick="scrollTo('oop')">② OOP Concepts</a>
+    <a class="nav-item" onclick="scrollTo('patterns')">③ Design Patterns</a>
+    <a class="nav-item" onclick="scrollTo('uml')">④ UML Diagrams</a>
+    <a class="nav-item" onclick="scrollTo('relationships')">⑤ Object Relationships</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Frequently Tested</div>
+    <a class="nav-item" onclick="scrollTo('req2class')">⑥ Req → Classes</a>
+    <a class="nav-item" onclick="scrollTo('abstraction')">⑦ Abstraction Layers</a>
+    <a class="nav-item" onclick="scrollTo('concurrency')">⑧ Concurrency</a>
+    <a class="nav-item" onclick="scrollTo('extensibility')">⑨ Extensibility</a>
+    <a class="nav-item" onclick="scrollTo('testability')">⑩ Testability</a>
+    <a class="nav-item" onclick="scrollTo('enums')">⑪ Enums & Config</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Senior Level</div>
+    <a class="nav-item" onclick="scrollTo('errors')">⑫ Error Handling</a>
+    <a class="nav-item" onclick="scrollTo('events')">⑬ Event-Driven</a>
+    <a class="nav-item" onclick="scrollTo('service')">⑭ Service Layer</a>
+    <a class="nav-item" onclick="scrollTo('state')">⑮ State Machines</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Practice</div>
+    <a class="nav-item" onclick="scrollTo('approach')">Interview Approach</a>
+    <a class="nav-item" onclick="scrollTo('problems')">Practice Problems</a>
+  </div>
+  <div style="padding: 0.75rem 1rem;">
+    <div style="font-size: 11px; color: var(--muted); margin-bottom: 4px;">Reading progress</div>
+    <div class="progress-bar"><div class="progress-fill" id="sidebar-prog" style="width:0%"></div></div>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+<div class="hero">
+  <h1>LLD Interview Masterclass</h1>
+  <p>Every topic, every concept, every pattern — with examples and practice problems</p>
+  <div class="meta">
+    <span><span class="dot" style="background:var(--red)"></span> 5 Must-know topics</span>
+    <span><span class="dot" style="background:var(--amber)"></span> 6 Frequently tested</span>
+    <span><span class="dot" style="background:var(--green)"></span> 4 Senior differentiators</span>
+    <span><span class="dot" style="background:var(--accent)"></span> 15 Practice problems</span>
+  </div>
+</div>
+
+<!-- =================== SOLID =================== -->
+<section class="section" id="solid">
+  <span class="section-badge badge-must">MUST KNOW</span>
+  <h2>① SOLID Principles</h2>
+  <p class="tagline">The 5 rules that separate well-designed code from messy code. Every LLD interview tests this.</p>
+
+  <div class="solid-grid">
+    <div class="solid-box" style="background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.3)">
+      <div class="solid-letter" style="color:var(--red)">S</div>
+      <div class="solid-name" style="color:var(--red)">SINGLE RESPONSIBILITY</div>
+    </div>
+    <div class="solid-box" style="background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3)">
+      <div class="solid-letter" style="color:var(--amber)">O</div>
+      <div class="solid-name" style="color:var(--amber)">OPEN / CLOSED</div>
+    </div>
+    <div class="solid-box" style="background:rgba(124,111,255,0.1);border:1px solid rgba(124,111,255,0.3)">
+      <div class="solid-letter" style="color:var(--accent)">L</div>
+      <div class="solid-name" style="color:var(--accent)">LISKOV SUBSTITUTION</div>
+    </div>
+    <div class="solid-box" style="background:rgba(45,212,191,0.1);border:1px solid rgba(45,212,191,0.3)">
+      <div class="solid-letter" style="color:var(--teal)">I</div>
+      <div class="solid-name" style="color:var(--teal)">INTERFACE SEGREGATION</div>
+    </div>
+    <div class="solid-box" style="background:rgba(74,222,128,0.1);border:1px solid rgba(74,222,128,0.3)">
+      <div class="solid-letter" style="color:var(--green)">D</div>
+      <div class="solid-name" style="color:var(--green)">DEPENDENCY INVERSION</div>
+    </div>
+  </div>
+
+  <h3>S — Single Responsibility Principle</h3>
+  <div class="card">
+    <p><strong>Rule:</strong> A class should have only ONE reason to change. One job, one responsibility.</p>
+    <p><strong>Interview signal:</strong> When they ask "where would you put this logic?" — your answer should never be "in the same class that already does X."</p>
+  </div>
+<pre><span class="cm">// ❌ WRONG — UserManager does too many things</span>
+<span class="kw">class</span> <span class="cl">UserManager</span> {
+    <span class="fn">saveUser</span>(user) { <span class="cm">/* DB logic */</span> }
+    <span class="fn">sendWelcomeEmail</span>(user) { <span class="cm">/* Email logic */</span> }
+    <span class="fn">generateReport</span>() { <span class="cm">/* Report logic */</span> }
+    <span class="fn">validateUser</span>(user) { <span class="cm">/* Validation logic */</span> }
+}
+
+<span class="cm">// ✅ CORRECT — each class has ONE job</span>
+<span class="kw">class</span> <span class="cl">UserRepository</span> {
+    <span class="fn">save</span>(user: User): <span class="kw">void</span> { <span class="cm">/* Only DB operations */</span> }
+    <span class="fn">findById</span>(id: string): User { <span class="cm">/* Only DB reads */</span> }
+}
+<span class="kw">class</span> <span class="cl">EmailService</span> {
+    <span class="fn">sendWelcome</span>(user: User): <span class="kw">void</span> { <span class="cm">/* Only emails */</span> }
+}
+<span class="kw">class</span> <span class="cl">UserValidator</span> {
+    <span class="fn">validate</span>(user: User): <span class="kw">boolean</span> { <span class="cm">/* Only validation */</span> }
+}
+<span class="kw">class</span> <span class="cl">ReportGenerator</span> {
+    <span class="fn">generate</span>(): Report { <span class="cm">/* Only reports */</span> }
+}</pre>
+
+  <h3>O — Open/Closed Principle</h3>
+  <div class="card">
+    <p><strong>Rule:</strong> Open for extension, Closed for modification. Add new behaviour without touching existing code.</p>
+    <p><strong>Key idea:</strong> Use interfaces/abstract classes. When you need new behaviour, create a new class — don't edit the old one.</p>
+  </div>
+<pre><span class="cm">// ❌ WRONG — adding new payment means editing this class</span>
+<span class="kw">class</span> <span class="cl">PaymentProcessor</span> {
+    <span class="fn">process</span>(type: string, amount: <span class="kw">number</span>) {
+        <span class="kw">if</span> (type === <span class="st">'credit'</span>) { <span class="cm">/* credit logic */</span> }
+        <span class="kw">else if</span> (type === <span class="st">'paypal'</span>) { <span class="cm">/* paypal logic */</span> }
+        <span class="cm">// every new payment = MODIFY this class ❌</span>
+    }
+}
+
+<span class="cm">// ✅ CORRECT — add new payment by EXTENDING, not modifying</span>
+<span class="kw">interface</span> <span class="cl">PaymentMethod</span> {
+    <span class="fn">pay</span>(amount: <span class="kw">number</span>): <span class="kw">void</span>;
+}
+<span class="kw">class</span> <span class="cl">CreditCardPayment</span> <span class="kw">implements</span> <span class="cl">PaymentMethod</span> {
+    <span class="fn">pay</span>(amount: <span class="kw">number</span>) { <span class="cm">/* credit card logic */</span> }
+}
+<span class="kw">class</span> <span class="cl">PayPalPayment</span> <span class="kw">implements</span> <span class="cl">PaymentMethod</span> {
+    <span class="fn">pay</span>(amount: <span class="kw">number</span>) { <span class="cm">/* paypal logic */</span> }
+}
+<span class="cm">// New payment? Just add a new class. Zero changes to existing code. ✅</span>
+<span class="kw">class</span> <span class="cl">UPIPayment</span> <span class="kw">implements</span> <span class="cl">PaymentMethod</span> {
+    <span class="fn">pay</span>(amount: <span class="kw">number</span>) { <span class="cm">/* UPI logic */</span> }
+}</pre>
+
+  <h3>L — Liskov Substitution Principle</h3>
+  <div class="card">
+    <p><strong>Rule:</strong> Subclasses must be substitutable for their base class. If class B extends A, you should be able to use B wherever A is used — without breaking things.</p>
+  </div>
+<pre><span class="cm">// Classic example: Rectangle → Square violation</span>
+<span class="kw">class</span> <span class="cl">Rectangle</span> {
+    <span class="kw">protected</span> width: <span class="kw">number</span>;
+    <span class="kw">protected</span> height: <span class="kw">number</span>;
+    <span class="fn">setWidth</span>(w: <span class="kw">number</span>)  { <span class="kv">this</span>.width = w; }
+    <span class="fn">setHeight</span>(h: <span class="kw">number</span>) { <span class="kv">this</span>.height = h; }
+    <span class="fn">area</span>() { <span class="kw">return</span> <span class="kv">this</span>.width * <span class="kv">this</span>.height; }
+}
+
+<span class="cm">// ❌ Square violates LSP — it changes Rectangle's expected behaviour</span>
+<span class="kw">class</span> <span class="cl">Square</span> <span class="kw">extends</span> <span class="cl">Rectangle</span> {
+    <span class="fn">setWidth</span>(w: <span class="kw">number</span>)  { <span class="kv">this</span>.width = <span class="kv">this</span>.height = w; } <span class="cm">// changes height too!</span>
+    <span class="fn">setHeight</span>(h: <span class="kw">number</span>) { <span class="kv">this</span>.width = <span class="kv">this</span>.height = h; } <span class="cm">// changes width too!</span>
+}
+<span class="cm">// User sets width=5, height=10, expects area=50 → gets 100. BROKEN.</span>
+
+<span class="cm">// ✅ Fix: use a common interface/abstract, don't inherit</span>
+<span class="kw">interface</span> <span class="cl">Shape</span> { <span class="fn">area</span>(): <span class="kw">number</span>; }
+<span class="kw">class</span> <span class="cl">Rectangle</span> <span class="kw">implements</span> <span class="cl">Shape</span> { <span class="fn">area</span>() { <span class="kw">return</span> w * h; } }
+<span class="kw">class</span> <span class="cl">Square</span> <span class="kw">implements</span> <span class="cl">Shape</span>    { <span class="fn">area</span>() { <span class="kw">return</span> side * side; } }</pre>
+
+  <h3>I — Interface Segregation Principle</h3>
+  <div class="card">
+    <p><strong>Rule:</strong> Don't force classes to implement interfaces they don't use. Many small, specific interfaces > one fat interface.</p>
+  </div>
+<pre><span class="cm">// ❌ WRONG — one fat interface forces classes to implement unused methods</span>
+<span class="kw">interface</span> <span class="cl">Worker</span> {
+    <span class="fn">work</span>(): <span class="kw">void</span>;
+    <span class="fn">eat</span>(): <span class="kw">void</span>;
+    <span class="fn">sleep</span>(): <span class="kw">void</span>;
+}
+<span class="kw">class</span> <span class="cl">Robot</span> <span class="kw">implements</span> <span class="cl">Worker</span> {
+    <span class="fn">work</span>() { <span class="cm">/* ok */</span> }
+    <span class="fn">eat</span>()  { <span class="kw">throw</span> <span class="kw">new</span> <span class="cl">Error</span>(<span class="st">"Robots don't eat!"</span>); }  <span class="cm">// forced! ❌</span>
+    <span class="fn">sleep</span>() { <span class="kw">throw</span> <span class="kw">new</span> <span class="cl">Error</span>(<span class="st">"Robots don't sleep!"</span>); } <span class="cm">// forced! ❌</span>
+}
+
+<span class="cm">// ✅ CORRECT — split into focused interfaces</span>
+<span class="kw">interface</span> <span class="cl">Workable</span>  { <span class="fn">work</span>(): <span class="kw">void</span>; }
+<span class="kw">interface</span> <span class="cl">Eatable</span>   { <span class="fn">eat</span>(): <span class="kw">void</span>; }
+<span class="kw">interface</span> <span class="cl">Sleepable</span> { <span class="fn">sleep</span>(): <span class="kw">void</span>; }
+
+<span class="kw">class</span> <span class="cl">Human</span> <span class="kw">implements</span> <span class="cl">Workable</span>, <span class="cl">Eatable</span>, <span class="cl">Sleepable</span> { <span class="cm">/* all 3 */</span> }
+<span class="kw">class</span> <span class="cl">Robot</span> <span class="kw">implements</span> <span class="cl">Workable</span> { <span class="cm">/* only work */</span> }</pre>
+
+  <h3>D — Dependency Inversion Principle</h3>
+  <div class="card">
+    <p><strong>Rule:</strong> High-level modules should NOT depend on low-level modules. Both should depend on abstractions (interfaces).</p>
+    <p><strong>Think:</strong> Code to interfaces, not implementations. Inject dependencies, don't create them inside.</p>
+  </div>
+<pre><span class="cm">// ❌ WRONG — OrderService is tightly coupled to MySQLDatabase</span>
+<span class="kw">class</span> <span class="cl">OrderService</span> {
+    <span class="kw">private</span> db = <span class="kw">new</span> <span class="cl">MySQLDatabase</span>(); <span class="cm">// hardcoded dependency!</span>
+    <span class="fn">saveOrder</span>(order: Order) { <span class="kv">this</span>.db.<span class="fn">save</span>(order); }
+}
+<span class="cm">// Switching to MongoDB or testing = rewrite OrderService ❌</span>
+
+<span class="cm">// ✅ CORRECT — depend on interface, inject implementation</span>
+<span class="kw">interface</span> <span class="cl">Database</span> {
+    <span class="fn">save</span>(data: <span class="kw">any</span>): <span class="kw">void</span>;
+    <span class="fn">find</span>(id: string): <span class="kw">any</span>;
+}
+<span class="kw">class</span> <span class="cl">MySQLDatabase</span> <span class="kw">implements</span> <span class="cl">Database</span> { <span class="cm">/* MySQL impl */</span> }
+<span class="kw">class</span> <span class="cl">MongoDatabase</span>  <span class="kw">implements</span> <span class="cl">Database</span> { <span class="cm">/* Mongo impl */</span> }
+<span class="kw">class</span> <span class="cl">MockDatabase</span>   <span class="kw">implements</span> <span class="cl">Database</span> { <span class="cm">/* test mock */</span> }
+
+<span class="kw">class</span> <span class="cl">OrderService</span> {
+    <span class="kw">constructor</span>(<span class="kw">private</span> db: <span class="cl">Database</span>) {} <span class="cm">// inject!</span>
+    <span class="fn">saveOrder</span>(order: Order) { <span class="kv">this</span>.db.<span class="fn">save</span>(order); }
+}
+<span class="cm">// Swap DB with zero changes to OrderService ✅</span></pre>
+
+  <div class="tip"><div class="tip-label">INTERVIEW TIP</div><p>When asked to explain SOLID, use examples from the problem domain they just gave you. If it's a parking lot — show SRP on ParkingLot vs ParkingTicket vs FeeCalculator. Interviewers love applied thinking.</p></div>
+</section>
+
+<!-- =================== OOP =================== -->
+<section class="section" id="oop">
+  <span class="section-badge badge-must">MUST KNOW</span>
+  <h2>② OOP Concepts</h2>
+  <p class="tagline">The 4 pillars of Object Oriented Programming — every LLD question is built on these.</p>
+
+  <div class="concept-grid">
+    <div class="concept">
+      <h4>Encapsulation</h4>
+      <p>Bundling data + methods together. Hiding internal state. Expose only what's necessary via public API.</p>
+    </div>
+    <div class="concept">
+      <h4>Inheritance</h4>
+      <p>Child class gets properties/methods of parent. Enables code reuse. "IS-A" relationship.</p>
+    </div>
+    <div class="concept">
+      <h4>Polymorphism</h4>
+      <p>One interface, multiple forms. Same method name, different behaviour per class. Runtime flexibility.</p>
+    </div>
+    <div class="concept">
+      <h4>Abstraction</h4>
+      <p>Hide implementation details. Show only what's relevant. Achieved via interfaces & abstract classes.</p>
+    </div>
+  </div>
+
+  <h3>Encapsulation</h3>
+<pre><span class="kw">class</span> <span class="cl">BankAccount</span> {
+    <span class="kw">private</span> balance: <span class="kw">number</span> = <span class="nm">0</span>;  <span class="cm">// hidden — direct access blocked</span>
+    <span class="kw">private</span> transactions: Transaction[] = [];
+
+    <span class="fn">deposit</span>(amount: <span class="kw">number</span>): <span class="kw">void</span> {
+        <span class="kw">if</span> (amount <= <span class="nm">0</span>) <span class="kw">throw</span> <span class="kw">new</span> <span class="cl">Error</span>(<span class="st">"Amount must be positive"</span>);
+        <span class="kv">this</span>.balance += amount;
+        <span class="kv">this</span>.transactions.<span class="fn">push</span>({ type: <span class="st">'deposit'</span>, amount });
+    }
+
+    <span class="fn">getBalance</span>(): <span class="kw">number</span> {
+        <span class="kw">return</span> <span class="kv">this</span>.balance; <span class="cm">// read-only access</span>
+    }
+    <span class="cm">// No setBalance() — balance is ONLY changed via deposit/withdraw</span>
+}</pre>
+
+  <h3>Inheritance</h3>
+<pre><span class="kw">abstract class</span> <span class="cl">Vehicle</span> {
+    <span class="kw">constructor</span>(<span class="kw">protected</span> brand: string, <span class="kw">protected</span> speed: <span class="kw">number</span>) {}
+    <span class="fn">move</span>(): <span class="kw">void</span> { console.<span class="fn">log</span>(<span class="st">`</span><span class="kv">${this.brand}</span><span class="st"> moving at </span><span class="kv">${this.speed}</span><span class="st">km/h`</span>); }
+    <span class="kw">abstract</span> <span class="fn">fuelType</span>(): string;  <span class="cm">// must be implemented by subclasses</span>
+}
+
+<span class="kw">class</span> <span class="cl">Car</span> <span class="kw">extends</span> <span class="cl">Vehicle</span> {
+    <span class="fn">fuelType</span>() { <span class="kw">return</span> <span class="st">'Petrol'</span>; }
+    <span class="fn">openTrunk</span>() { <span class="cm">/* car-specific method */</span> }
+}
+<span class="kw">class</span> <span class="cl">ElectricCar</span> <span class="kw">extends</span> <span class="cl">Vehicle</span> {
+    <span class="fn">fuelType</span>() { <span class="kw">return</span> <span class="st">'Electric'</span>; }
+    <span class="fn">chargeBattery</span>() { <span class="cm">/* EV-specific method */</span> }
+}</pre>
+
+  <h3>Polymorphism</h3>
+<pre><span class="kw">interface</span> <span class="cl">Drawable</span> { <span class="fn">draw</span>(): <span class="kw">void</span>; }
+
+<span class="kw">class</span> <span class="cl">Circle</span>    <span class="kw">implements</span> <span class="cl">Drawable</span> { <span class="fn">draw</span>() { console.<span class="fn">log</span>(<span class="st">"Drawing circle"</span>); } }
+<span class="kw">class</span> <span class="cl">Square</span>    <span class="kw">implements</span> <span class="cl">Drawable</span> { <span class="fn">draw</span>() { console.<span class="fn">log</span>(<span class="st">"Drawing square"</span>); } }
+<span class="kw">class</span> <span class="cl">Triangle</span>  <span class="kw">implements</span> <span class="cl">Drawable</span> { <span class="fn">draw</span>() { console.<span class="fn">log</span>(<span class="st">"Drawing triangle"</span>); } }
+
+<span class="cm">// Polymorphic call — same method, different behaviour at runtime</span>
+<span class="kw">const</span> shapes: Drawable[] = [<span class="kw">new</span> <span class="cl">Circle</span>(), <span class="kw">new</span> <span class="cl">Square</span>(), <span class="kw">new</span> <span class="cl">Triangle</span>()];
+shapes.<span class="fn">forEach</span>(s => s.<span class="fn">draw</span>()); <span class="cm">// each draws differently — polymorphism!</span></pre>
+
+  <div class="warn"><div class="warn-label">KEY INTERVIEW QUESTION</div><p>"What is the difference between abstract class and interface?"<br><br>
+  <strong>Abstract class:</strong> Can have constructor, instance variables, concrete methods. Use when you want to share code + enforce a contract. "IS-A" relationship.<br>
+  <strong>Interface:</strong> Only method signatures (in most languages). Use when unrelated classes should share a contract. "CAN-DO" relationship. Supports multiple inheritance.</p></div>
+</section>
+
+<!-- =================== PATTERNS =================== -->
+<section class="section" id="patterns">
+  <span class="section-badge badge-must">MUST KNOW</span>
+  <h2>③ Design Patterns — Top 10</h2>
+  <p class="tagline">Proven solutions to common design problems. Know when to use each — that's the real interview test.</p>
+
+  <h3>Creational Patterns — HOW objects are created</h3>
+  <div class="pattern-grid">
+    <div class="pattern">
+      <div class="p-name">Singleton</div>
+      <div class="p-type">Creational</div>
+      <div class="p-desc">Ensure only ONE instance of a class exists. Global access point.</div>
+      <div class="p-use">Use for: Logger, Config, DB Connection Pool, Cache Manager</div>
+    </div>
+    <div class="pattern">
+      <div class="p-name">Factory Method</div>
+      <div class="p-type">Creational</div>
+      <div class="p-desc">Let subclasses decide which class to instantiate. Defer creation to subclass.</div>
+      <div class="p-use">Use for: Creating different notification types, different vehicles</div>
+    </div>
+    <div class="pattern">
+      <div class="p-name">Abstract Factory</div>
+      <div class="p-type">Creational</div>
+      <div class="p-desc">Factory of factories. Create families of related objects without specifying concrete classes.</div>
+      <div class="p-use">Use for: UI toolkit (Windows vs Mac buttons+menus)</div>
+    </div>
+    <div class="pattern">
+      <div class="p-name">Builder</div>
+      <div class="p-type">Creational</div>
+      <div class="p-desc">Construct complex objects step by step. Separate construction from representation.</div>
+      <div class="p-use">Use for: Query builder, Pizza builder, HTTP Request builder</div>
+    </div>
+  </div>
+
+<pre><span class="cm">// SINGLETON — thread-safe</span>
+<span class="kw">class</span> <span class="cl">DatabaseConnection</span> {
+    <span class="kw">private static</span> instance: <span class="cl">DatabaseConnection</span> | <span class="kw">null</span> = <span class="kw">null</span>;
+    <span class="kw">private constructor</span>() { <span class="cm">/* private — blocks new DatabaseConnection() */</span> }
+
+    <span class="kw">static</span> <span class="fn">getInstance</span>(): <span class="cl">DatabaseConnection</span> {
+        <span class="kw">if</span> (!<span class="cl">DatabaseConnection</span>.instance) {
+            <span class="cl">DatabaseConnection</span>.instance = <span class="kw">new</span> <span class="cl">DatabaseConnection</span>();
+        }
+        <span class="kw">return</span> <span class="cl">DatabaseConnection</span>.instance;
+    }
+    <span class="fn">query</span>(sql: string) { <span class="cm">/* execute query */</span> }
+}
+
+<span class="cm">// BUILDER — construct complex objects step by step</span>
+<span class="kw">class</span> <span class="cl">Pizza</span> {
+    <span class="kw">private constructor</span>(
+        <span class="kw">readonly</span> size: string, <span class="kw">readonly</span> crust: string,
+        <span class="kw">readonly</span> toppings: string[], <span class="kw">readonly</span> extraCheese: <span class="kw">boolean</span>
+    ) {}
+
+    <span class="kw">static</span> <span class="fn">builder</span>() { <span class="kw">return new</span> <span class="cl">PizzaBuilder</span>(); }
+}
+<span class="kw">class</span> <span class="cl">PizzaBuilder</span> {
+    <span class="kw">private</span> size = <span class="st">'medium'</span>;
+    <span class="kw">private</span> crust = <span class="st">'thin'</span>;
+    <span class="kw">private</span> toppings: string[] = [];
+    <span class="kw">private</span> extraCheese = <span class="kw">false</span>;
+
+    <span class="fn">setSize</span>(s: string)   { <span class="kv">this</span>.size = s; <span class="kw">return this</span>; }    <span class="cm">// fluent API</span>
+    <span class="fn">setCrust</span>(c: string)  { <span class="kv">this</span>.crust = c; <span class="kw">return this</span>; }
+    <span class="fn">addTopping</span>(t: string){ <span class="kv">this</span>.toppings.<span class="fn">push</span>(t); <span class="kw">return this</span>; }
+    <span class="fn">withExtraCheese</span>()    { <span class="kv">this</span>.extraCheese = <span class="kw">true</span>; <span class="kw">return this</span>; }
+    <span class="fn">build</span>() { <span class="kw">return new</span> <span class="cl">Pizza</span>(<span class="kv">this</span>.size, <span class="kv">this</span>.crust, <span class="kv">this</span>.toppings, <span class="kv">this</span>.extraCheese); }
+}
+<span class="cm">// Usage:</span>
+<span class="kw">const</span> pizza = Pizza.<span class="fn">builder</span>().<span class="fn">setSize</span>(<span class="st">'large'</span>).<span class="fn">addTopping</span>(<span class="st">'mushrooms'</span>).<span class="fn">withExtraCheese</span>().<span class="fn">build</span>();</pre>
+
+  <h3>Structural Patterns — HOW objects are composed</h3>
+  <div class="pattern-grid">
+    <div class="pattern">
+      <div class="p-name">Adapter</div>
+      <div class="p-type">Structural</div>
+      <div class="p-desc">Convert interface of one class into another. Make incompatible interfaces work together.</div>
+      <div class="p-use">Use for: 3rd party library integration, legacy code wrapping</div>
+    </div>
+    <div class="pattern">
+      <div class="p-name">Decorator</div>
+      <div class="p-type">Structural</div>
+      <div class="p-desc">Attach new behaviour to objects dynamically by wrapping them. Alternative to subclassing.</div>
+      <div class="p-use">Use for: Coffee add-ons, middleware, logging wrapper</div>
+    </div>
+    <div class="pattern">
+      <div class="p-name">Facade</div>
+      <div class="p-type">Structural</div>
+      <div class="p-desc">Provide a simplified interface to a complex subsystem.</div>
+      <div class="p-use">Use for: OrderFacade hiding inventory + payment + notification systems</div>
+    </div>
+    <div class="pattern">
+      <div class="p-name">Proxy</div>
+      <div class="p-type">Structural</div>
+      <div class="p-desc">Placeholder that controls access to another object. Add lazy loading, caching, auth.</div>
+      <div class="p-use">Use for: Lazy image loading, access control, caching proxy</div>
+    </div>
+  </div>
+
+<pre><span class="cm">// DECORATOR — add behaviour without changing original class</span>
+<span class="kw">interface</span> <span class="cl">Coffee</span> { <span class="fn">cost</span>(): <span class="kw">number</span>; <span class="fn">description</span>(): string; }
+
+<span class="kw">class</span> <span class="cl">SimpleCoffee</span> <span class="kw">implements</span> <span class="cl">Coffee</span> {
+    <span class="fn">cost</span>() { <span class="kw">return</span> <span class="nm">10</span>; }
+    <span class="fn">description</span>() { <span class="kw">return</span> <span class="st">"Simple coffee"</span>; }
+}
+<span class="kw">class</span> <span class="cl">MilkDecorator</span> <span class="kw">implements</span> <span class="cl">Coffee</span> {
+    <span class="kw">constructor</span>(<span class="kw">private</span> coffee: <span class="cl">Coffee</span>) {}
+    <span class="fn">cost</span>() { <span class="kw">return</span> <span class="kv">this</span>.coffee.<span class="fn">cost</span>() + <span class="nm">5</span>; }
+    <span class="fn">description</span>() { <span class="kw">return</span> <span class="kv">this</span>.coffee.<span class="fn">description</span>() + <span class="st">", Milk"</span>; }
+}
+<span class="kw">class</span> <span class="cl">SugarDecorator</span> <span class="kw">implements</span> <span class="cl">Coffee</span> {
+    <span class="kw">constructor</span>(<span class="kw">private</span> coffee: <span class="cl">Coffee</span>) {}
+    <span class="fn">cost</span>() { <span class="kw">return</span> <span class="kv">this</span>.coffee.<span class="fn">cost</span>() + <span class="nm">3</span>; }
+    <span class="fn">description</span>() { <span class="kw">return</span> <span class="kv">this</span>.coffee.<span class="fn">description</span>() + <span class="st">", Sugar"</span>; }
+}
+<span class="kw">let</span> myCoffee: Coffee = <span class="kw">new</span> <span class="cl">SimpleCoffee</span>();
+myCoffee = <span class="kw">new</span> <span class="cl">MilkDecorator</span>(myCoffee);
+myCoffee = <span class="kw">new</span> <span class="cl">SugarDecorator</span>(myCoffee);
+<span class="cm">// myCoffee.cost() = 18, description = "Simple coffee, Milk, Sugar"</span></pre>
+
+  <h3>Behavioural Patterns — HOW objects communicate</h3>
+  <div class="pattern-grid">
+    <div class="pattern">
+      <div class="p-name">Observer</div>
+      <div class="p-type">Behavioural</div>
+      <div class="p-desc">Define one-to-many dependency. When object changes state, all dependents are notified automatically.</div>
+      <div class="p-use">Use for: Event systems, stock price alerts, notification systems</div>
+    </div>
+    <div class="pattern">
+      <div class="p-name">Strategy</div>
+      <div class="p-type">Behavioural</div>
+      <div class="p-desc">Define a family of algorithms, encapsulate each, make them interchangeable at runtime.</div>
+      <div class="p-use">Use for: Sorting strategies, payment methods, compression algorithms</div>
+    </div>
+  </div>
+
+<pre><span class="cm">// OBSERVER — notification system</span>
+<span class="kw">interface</span> <span class="cl">Observer</span> { <span class="fn">update</span>(event: string, data: <span class="kw">any</span>): <span class="kw">void</span>; }
+<span class="kw">interface</span> <span class="cl">Observable</span> {
+    <span class="fn">subscribe</span>(observer: <span class="cl">Observer</span>): <span class="kw">void</span>;
+    <span class="fn">unsubscribe</span>(observer: <span class="cl">Observer</span>): <span class="kw">void</span>;
+    <span class="fn">notify</span>(event: string, data: <span class="kw">any</span>): <span class="kw">void</span>;
+}
+<span class="kw">class</span> <span class="cl">OrderService</span> <span class="kw">implements</span> <span class="cl">Observable</span> {
+    <span class="kw">private</span> observers: <span class="cl">Observer</span>[] = [];
+    <span class="fn">subscribe</span>(o: Observer)   { <span class="kv">this</span>.observers.<span class="fn">push</span>(o); }
+    <span class="fn">unsubscribe</span>(o: Observer) { <span class="kv">this</span>.observers = <span class="kv">this</span>.observers.<span class="fn">filter</span>(obs => obs !== o); }
+    <span class="fn">notify</span>(event: string, data: <span class="kw">any</span>) { <span class="kv">this</span>.observers.<span class="fn">forEach</span>(o => o.<span class="fn">update</span>(event, data)); }
+
+    <span class="fn">placeOrder</span>(order: Order) {
+        <span class="cm">// process order...</span>
+        <span class="kv">this</span>.<span class="fn">notify</span>(<span class="st">'ORDER_PLACED'</span>, order); <span class="cm">// auto-notify all</span>
+    }
+}
+<span class="kw">class</span> <span class="cl">EmailNotifier</span>    <span class="kw">implements</span> <span class="cl">Observer</span> { <span class="fn">update</span>(e, d) { <span class="cm">/* send email */</span> } }
+<span class="kw">class</span> <span class="cl">SMSNotifier</span>      <span class="kw">implements</span> <span class="cl">Observer</span> { <span class="fn">update</span>(e, d) { <span class="cm">/* send SMS */</span> } }
+<span class="kw">class</span> <span class="cl">InventoryManager</span> <span class="kw">implements</span> <span class="cl">Observer</span> { <span class="fn">update</span>(e, d) { <span class="cm">/* update stock */</span> } }
+
+<span class="cm">// STRATEGY — swap algorithms at runtime</span>
+<span class="kw">interface</span> <span class="cl">SortStrategy</span> { <span class="fn">sort</span>(data: <span class="kw">number</span>[]): <span class="kw">number</span>[]; }
+<span class="kw">class</span> <span class="cl">QuickSort</span>  <span class="kw">implements</span> <span class="cl">SortStrategy</span> { <span class="fn">sort</span>(data) { <span class="cm">/* quicksort impl */</span> <span class="kw">return</span> data; } }
+<span class="kw">class</span> <span class="cl">MergeSort</span>  <span class="kw">implements</span> <span class="cl">SortStrategy</span> { <span class="fn">sort</span>(data) { <span class="cm">/* mergesort impl */</span> <span class="kw">return</span> data; } }
+<span class="kw">class</span> <span class="cl">DataSorter</span> {
+    <span class="kw">constructor</span>(<span class="kw">private</span> strategy: <span class="cl">SortStrategy</span>) {}
+    <span class="fn">setStrategy</span>(s: SortStrategy) { <span class="kv">this</span>.strategy = s; }  <span class="cm">// swap at runtime!</span>
+    <span class="fn">sort</span>(data: <span class="kw">number</span>[]) { <span class="kw">return</span> <span class="kv">this</span>.strategy.<span class="fn">sort</span>(data); }
+}</pre>
+
+  <table>
+    <tr><th>Pattern</th><th>Problem it solves</th><th>Key example in LLD</th></tr>
+    <tr><td>Singleton</td><td>Need exactly one instance</td><td>Logger, Config, ConnectionPool</td></tr>
+    <tr><td>Factory</td><td>Create objects without specifying exact class</td><td>NotificationFactory, VehicleFactory</td></tr>
+    <tr><td>Builder</td><td>Complex object construction with many options</td><td>QueryBuilder, PizzaBuilder</td></tr>
+    <tr><td>Observer</td><td>Notify many objects when one changes</td><td>OrderService notifying Email/SMS/Inventory</td></tr>
+    <tr><td>Strategy</td><td>Swap algorithm/behaviour at runtime</td><td>PaymentStrategy, SortStrategy</td></tr>
+    <tr><td>Decorator</td><td>Add behaviour dynamically without subclassing</td><td>Coffee add-ons, Middleware</td></tr>
+    <tr><td>Adapter</td><td>Make incompatible interfaces work together</td><td>3rd party payment gateway</td></tr>
+    <tr><td>Facade</td><td>Simplify complex subsystem</td><td>OrderFacade, HomeTheatreFacade</td></tr>
+    <tr><td>Proxy</td><td>Control access / add lazy load / cache</td><td>ImageProxy, CachingProxy</td></tr>
+    <tr><td>Command</td><td>Encapsulate requests as objects. Support undo/redo</td><td>Text editor undo, remote control</td></tr>
+  </table>
+</section>
+
+<!-- =================== UML =================== -->
+<section class="section" id="uml">
+  <span class="section-badge badge-must">MUST KNOW</span>
+  <h2>④ UML Class Diagrams</h2>
+  <p class="tagline">The universal language of LLD. You'll draw these in every interview. Master the notation.</p>
+
+  <h3>Class box structure</h3>
+  <div style="display:flex;gap:1.5rem;flex-wrap:wrap;margin:1rem 0">
+    <div class="uml-box">
+      <div class="uml-title">ClassName</div>
+      <div class="uml-section">
+        <div class="uml-row"><span class="uml-neg">-</span> privateField: Type</div>
+        <div class="uml-row"><span class="uml-prot">#</span> protectedField: Type</div>
+        <div class="uml-row"><span class="uml-sign">+</span> publicField: Type</div>
+      </div>
+      <div class="uml-section">
+        <div class="uml-row"><span class="uml-sign">+</span> publicMethod(): ReturnType</div>
+        <div class="uml-row"><span class="uml-neg">-</span> privateHelper(): void</div>
+        <div class="uml-row"><span class="uml-prot">#</span> protectedMethod(): Type</div>
+      </div>
+    </div>
+    <div style="flex:1;min-width:260px">
+      <div class="concept" style="margin-bottom:8px">
+        <h4>Access modifiers</h4>
+        <p><code style="color:var(--green)">+</code> Public — accessible everywhere<br>
+        <code style="color:var(--red)">-</code> Private — only within class<br>
+        <code style="color:var(--amber)">#</code> Protected — class + subclasses<br>
+        <code style="color:var(--muted)">~</code> Package — same package only</p>
+      </div>
+      <div class="concept">
+        <h4>Underline = static</h4>
+        <p>Underlined method/field = static (class-level, not instance-level)</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Relationships in UML</h3>
+  <table>
+    <tr><th>Arrow type</th><th>Name</th><th>Meaning</th><th>Example</th></tr>
+    <tr><td>─────▷</td><td>Inheritance / Extends</td><td>IS-A relationship</td><td>Dog extends Animal</td></tr>
+    <tr><td>- - - ▷</td><td>Implements / Realises</td><td>Implements interface</td><td>Dog implements Pet</td></tr>
+    <tr><td>─────◇</td><td>Aggregation (weak)</td><td>HAS-A, can exist without parent</td><td>Team has Players</td></tr>
+    <tr><td>─────◆</td><td>Composition (strong)</td><td>HAS-A, cannot exist without parent</td><td>House has Rooms</td></tr>
+    <tr><td>─────→</td><td>Association</td><td>One class uses another</td><td>Student has Course</td></tr>
+    <tr><td>- - →</td><td>Dependency</td><td>Uses temporarily</td><td>Method takes param type</td></tr>
+  </table>
+
+  <h3>Multiplicity</h3>
+  <table>
+    <tr><th>Notation</th><th>Meaning</th></tr>
+    <tr><td>1</td><td>Exactly one</td></tr>
+    <tr><td>0..1</td><td>Zero or one (optional)</td></tr>
+    <tr><td>*</td><td>Zero or more</td></tr>
+    <tr><td>1..*</td><td>One or more</td></tr>
+    <tr><td>2..5</td><td>Between 2 and 5</td></tr>
+  </table>
+
+  <div class="tip"><div class="tip-label">INTERVIEW TIP</div><p>In an interview, you don't need perfect UML syntax. Draw boxes, write class names, show arrows between them. Label the arrows (extends, uses, contains). Talking through your diagram is more important than perfect notation.</p></div>
+</section>
+
+<!-- =================== RELATIONSHIPS =================== -->
+<section class="section" id="relationships">
+  <span class="section-badge badge-must">MUST KNOW</span>
+  <h2>⑤ Object Relationships</h2>
+  <p class="tagline">Know when to use each relationship — this is where most candidates get confused.</p>
+
+  <div class="concept-grid">
+    <div class="concept" style="border-left:3px solid var(--accent)">
+      <h4>Association</h4>
+      <p>A uses B. Loose coupling. Neither owns the other. Both can exist independently.</p>
+      <p style="color:var(--green);margin-top:6px;font-size:12px">Teacher → Student (teacher knows many students, student knows many teachers)</p>
+    </div>
+    <div class="concept" style="border-left:3px solid var(--amber)">
+      <h4>Aggregation (weak HAS-A)</h4>
+      <p>A has B, but B can exist without A. Parent doesn't control child lifecycle.</p>
+      <p style="color:var(--green);margin-top:6px;font-size:12px">Team ◇→ Player (player can exist without team, joins/leaves)</p>
+    </div>
+    <div class="concept" style="border-left:3px solid var(--red)">
+      <h4>Composition (strong HAS-A)</h4>
+      <p>A owns B. B CANNOT exist without A. Parent controls child lifecycle entirely.</p>
+      <p style="color:var(--green);margin-top:6px;font-size:12px">House ◆→ Room (rooms destroyed when house is destroyed)</p>
+    </div>
+    <div class="concept" style="border-left:3px solid var(--muted)">
+      <h4>Dependency</h4>
+      <p>A temporarily uses B. Weaker than association. Usually in method parameter.</p>
+      <p style="color:var(--green);margin-top:6px;font-size:12px">OrderService depends on EmailService to send notification</p>
+    </div>
+  </div>
+
+<pre><span class="cm">// ASSOCIATION — Teacher knows about Students (no ownership)</span>
+<span class="kw">class</span> <span class="cl">Teacher</span> {
+    <span class="kw">private</span> students: <span class="cl">Student</span>[] = []; <span class="cm">// knows about them</span>
+    <span class="fn">addStudent</span>(s: Student) { <span class="kv">this</span>.students.<span class="fn">push</span>(s); }
+}
+
+<span class="cm">// AGGREGATION — Team has Players, but Players outlive Team</span>
+<span class="kw">class</span> <span class="cl">Team</span> {
+    <span class="kw">private</span> players: <span class="cl">Player</span>[] = []; <span class="cm">// aggregated — created outside</span>
+    <span class="fn">addPlayer</span>(p: Player) { <span class="kv">this</span>.players.<span class="fn">push</span>(p); }
+    <span class="cm">// when Team is deleted, Player objects still exist</span>
+}
+
+<span class="cm">// COMPOSITION — House owns Rooms, Rooms can't exist without House</span>
+<span class="kw">class</span> <span class="cl">House</span> {
+    <span class="kw">private</span> rooms: <span class="cl">Room</span>[];
+    <span class="kw">constructor</span>(numRooms: <span class="kw">number</span>) {
+        <span class="kw">this</span>.rooms = <span class="cl">Array</span>.<span class="fn">from</span>({length: numRooms}, () => <span class="kw">new</span> <span class="cl">Room</span>());
+        <span class="cm">// rooms created INSIDE — House controls their lifecycle</span>
+    }
+    <span class="cm">// when House is deleted, Rooms are deleted too</span>
+}
+
+<span class="cm">// DEPENDENCY — OrderService uses EmailService temporarily in a method</span>
+<span class="kw">class</span> <span class="cl">OrderService</span> {
+    <span class="fn">completeOrder</span>(order: Order, emailService: <span class="cl">EmailService</span>) {
+        <span class="cm">// emailService passed as parameter — temporary usage</span>
+        emailService.<span class="fn">send</span>(order.userEmail, <span class="st">"Order complete"</span>);
+    }
+}</pre>
+</section>
+
+<!-- =================== REQ TO CLASS =================== -->
+<section class="section" id="req2class">
+  <span class="section-badge badge-key">FREQUENTLY TESTED</span>
+  <h2>⑥ Requirements → Classes</h2>
+  <p class="tagline">The most practical skill — how to convert a problem statement into a class design in 5 minutes.</p>
+
+  <h3>The NOUN-VERB technique</h3>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><h4>Extract NOUNS → Classes/Objects</h4><p>Underline every noun in the requirements. Each is a potential class or attribute.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><h4>Extract VERBS → Methods/Behaviour</h4><p>Circle verbs. They become methods on the nouns they're associated with.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><h4>Find ADJECTIVES → Attributes/Properties</h4><p>Adjectives describe nouns — they become fields/attributes on classes.</p></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-body"><h4>Identify RELATIONSHIPS</h4><p>Which nouns contain others? Which use others? Define HAS-A and IS-A.</p></div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-body"><h4>Find INTERFACES / Abstract concepts</h4><p>Multiple similar nouns → extract an interface. "Email, SMS, Push" → Notification interface.</p></div></div>
+  </div>
+
+  <h3>Worked Example: Parking Lot</h3>
+  <div class="card">
+    <p><strong>Requirements:</strong> "Design a parking lot that has multiple floors. Each floor has parking spots. Spots can be for bikes, cars, or trucks. Vehicles enter, take a ticket, park, then pay and exit."</p>
+  </div>
+<pre><span class="cm">// NOUNS extracted: ParkingLot, Floor, Spot, Bike, Car, Truck, Vehicle, Ticket</span>
+<span class="cm">// VERBS: enter, park, pay, exit, take(ticket), assign(spot)</span>
+<span class="cm">// ADJECTIVES: multiple(floors), available(spot), occupied(spot)</span>
+
+<span class="kw">enum</span> <span class="cl">SpotSize</span> { SMALL, MEDIUM, LARGE }
+<span class="kw">enum</span> <span class="cl">SpotStatus</span> { AVAILABLE, OCCUPIED }
+<span class="kw">enum</span> <span class="cl">VehicleType</span> { BIKE, CAR, TRUCK }
+
+<span class="kw">abstract class</span> <span class="cl">Vehicle</span> {                     <span class="cm">// abstract — common attributes</span>
+    <span class="kw">constructor</span>(<span class="kw">readonly</span> plate: string,
+                <span class="kw">readonly</span> type: VehicleType) {}
+}
+<span class="kw">class</span> <span class="cl">Car</span>   <span class="kw">extends</span> <span class="cl">Vehicle</span> { <span class="kw">constructor</span>(plate) { <span class="kw">super</span>(plate, VehicleType.CAR); } }
+<span class="kw">class</span> <span class="cl">Bike</span>  <span class="kw">extends</span> <span class="cl">Vehicle</span> { <span class="kw">constructor</span>(plate) { <span class="kw">super</span>(plate, VehicleType.BIKE); } }
+<span class="kw">class</span> <span class="cl">Truck</span> <span class="kw">extends</span> <span class="cl">Vehicle</span> { <span class="kw">constructor</span>(plate) { <span class="kw">super</span>(plate, VehicleType.TRUCK); } }
+
+<span class="kw">class</span> <span class="cl">ParkingSpot</span> {
+    <span class="kw">private</span> status = SpotStatus.AVAILABLE;
+    <span class="kw">private</span> parkedVehicle: Vehicle | <span class="kw">null</span> = <span class="kw">null</span>;
+    <span class="kw">constructor</span>(<span class="kw">readonly</span> spotId: string, <span class="kw">readonly</span> size: SpotSize) {}
+    <span class="fn">isAvailable</span>() { <span class="kw">return</span> <span class="kv">this</span>.status === SpotStatus.AVAILABLE; }
+    <span class="fn">park</span>(v: Vehicle) { <span class="kv">this</span>.parkedVehicle = v; <span class="kv">this</span>.status = SpotStatus.OCCUPIED; }
+    <span class="fn">vacate</span>()         { <span class="kv">this</span>.parkedVehicle = <span class="kw">null</span>; <span class="kv">this</span>.status = SpotStatus.AVAILABLE; }
+}
+
+<span class="kw">class</span> <span class="cl">ParkingFloor</span> {
+    <span class="kw">private</span> spots: <span class="cl">ParkingSpot</span>[] = [];
+    <span class="kw">constructor</span>(<span class="kw">readonly</span> floorNo: <span class="kw">number</span>) {}
+    <span class="fn">addSpot</span>(spot: ParkingSpot) { <span class="kv">this</span>.spots.<span class="fn">push</span>(spot); }
+    <span class="fn">findAvailable</span>(size: SpotSize): ParkingSpot | <span class="kw">null</span> {
+        <span class="kw">return</span> <span class="kv">this</span>.spots.<span class="fn">find</span>(s => s.size === size && s.<span class="fn">isAvailable</span>()) ?? <span class="kw">null</span>;
+    }
+}
+
+<span class="kw">class</span> <span class="cl">ParkingTicket</span> {
+    <span class="kw">readonly</span> entryTime = <span class="kw">new</span> <span class="cl">Date</span>();
+    exitTime?: Date;
+    <span class="kw">constructor</span>(<span class="kw">readonly</span> ticketId: string,
+                <span class="kw">readonly</span> vehicle: Vehicle,
+                <span class="kw">readonly</span> spot: ParkingSpot) {}
+}
+
+<span class="kw">class</span> <span class="cl">ParkingLot</span> {
+    <span class="kw">private</span> floors: ParkingFloor[] = [];
+    <span class="kw">private static</span> instance: ParkingLot;                 <span class="cm">// Singleton</span>
+    <span class="kw">static</span> <span class="fn">getInstance</span>() { <span class="cm">/* ... */</span> }
+
+    <span class="fn">addFloor</span>(floor: ParkingFloor) { <span class="kv">this</span>.floors.<span class="fn">push</span>(floor); }
+
+    <span class="fn">issueTicket</span>(vehicle: Vehicle): ParkingTicket | <span class="kw">null</span> {
+        <span class="kw">const</span> spot = <span class="kv">this</span>.<span class="fn">findSpotForVehicle</span>(vehicle);
+        <span class="kw">if</span> (!spot) <span class="kw">return null</span>;
+        spot.<span class="fn">park</span>(vehicle);
+        <span class="kw">return new</span> <span class="cl">ParkingTicket</span>(<span class="fn">generateId</span>(), vehicle, spot);
+    }
+
+    <span class="fn">processExit</span>(ticket: ParkingTicket): <span class="kw">number</span> {
+        ticket.exitTime = <span class="kw">new</span> <span class="cl">Date</span>();
+        ticket.spot.<span class="fn">vacate</span>();
+        <span class="kw">return</span> <span class="kv">this</span>.<span class="fn">calculateFee</span>(ticket);
+    }
+
+    <span class="kw">private</span> <span class="fn">findSpotForVehicle</span>(v: Vehicle): ParkingSpot | <span class="kw">null</span> { <span class="cm">/* ... */</span> }
+    <span class="kw">private</span> <span class="fn">calculateFee</span>(t: ParkingTicket): <span class="kw">number</span> { <span class="cm">/* hourly fee logic */</span> }
+}</pre>
+</section>
+
+<!-- =================== ABSTRACTION =================== -->
+<section class="section" id="abstraction">
+  <span class="section-badge badge-key">FREQUENTLY TESTED</span>
+  <h2>⑦ Abstraction Layers</h2>
+  <p class="tagline">Interface vs Abstract Class — know this cold.</p>
+
+  <table>
+    <tr><th>Feature</th><th>Interface</th><th>Abstract Class</th></tr>
+    <tr><td>Constructor</td><td>❌ No</td><td>✅ Yes</td></tr>
+    <tr><td>Instance variables</td><td>❌ No</td><td>✅ Yes</td></tr>
+    <tr><td>Concrete methods</td><td>❌ No (mostly)</td><td>✅ Yes</td></tr>
+    <tr><td>Multiple inheritance</td><td>✅ Yes</td><td>❌ No (usually)</td></tr>
+    <tr><td>When to use</td><td>Contract, unrelated classes, "can-do"</td><td>Shared code, "is-a", base behaviour</td></tr>
+    <tr><td>Example</td><td>Printable, Serializable, Drawable</td><td>Animal, Vehicle, Shape</td></tr>
+  </table>
+
+<pre><span class="cm">// Use INTERFACE when unrelated classes share a contract</span>
+<span class="kw">interface</span> <span class="cl">Exportable</span> {
+    <span class="fn">exportToPDF</span>(): Buffer;
+    <span class="fn">exportToCSV</span>(): string;
+}
+<span class="cm">// Completely unrelated classes can implement it</span>
+<span class="kw">class</span> <span class="cl">Invoice</span>    <span class="kw">implements</span> <span class="cl">Exportable</span> { <span class="cm">/* ... */</span> }
+<span class="kw">class</span> <span class="cl">UserReport</span> <span class="kw">implements</span> <span class="cl">Exportable</span> { <span class="cm">/* ... */</span> }
+<span class="kw">class</span> <span class="cl">Analytics</span>  <span class="kw">implements</span> <span class="cl">Exportable</span> { <span class="cm">/* ... */</span> }
+
+<span class="cm">// Use ABSTRACT CLASS when related classes share code + have a contract</span>
+<span class="kw">abstract class</span> <span class="cl">Notification</span> {
+    <span class="kw">constructor</span>(<span class="kw">protected</span> recipient: string, <span class="kw">protected</span> message: string) {}
+    <span class="fn">log</span>() { console.<span class="fn">log</span>(<span class="st">`Notifying </span><span class="kv">${this.recipient}</span><span class="st">`</span>); }  <span class="cm">// shared code</span>
+    <span class="kw">abstract</span> <span class="fn">send</span>(): <span class="kw">void</span>;  <span class="cm">// each subclass must implement this</span>
+}
+<span class="kw">class</span> <span class="cl">EmailNotification</span> <span class="kw">extends</span> <span class="cl">Notification</span> {
+    <span class="fn">send</span>() { <span class="kv">this</span>.<span class="fn">log</span>(); <span class="cm">/* SMTP logic */</span> }
+}
+<span class="kw">class</span> <span class="cl">SMSNotification</span> <span class="kw">extends</span> <span class="cl">Notification</span> {
+    <span class="fn">send</span>() { <span class="kv">this</span>.<span class="fn">log</span>(); <span class="cm">/* SMS API logic */</span> }
+}</pre>
+</section>
+
+<!-- =================== CONCURRENCY =================== -->
+<section class="section" id="concurrency">
+  <span class="section-badge badge-key">FREQUENTLY TESTED</span>
+  <h2>⑧ Concurrency in LLD</h2>
+  <p class="tagline">How do you make your design thread-safe? Critical for senior roles.</p>
+
+  <div class="card">
+    <div class="card-title">Core problems to know</div>
+    <ul>
+      <li><strong>Race condition:</strong> Two threads read-modify-write same data simultaneously</li>
+      <li><strong>Deadlock:</strong> Thread A waits for B, B waits for A — both stuck forever</li>
+      <li><strong>Starvation:</strong> A thread never gets CPU time because others keep getting it</li>
+    </ul>
+  </div>
+
+<pre><span class="cm">// Thread-safe Singleton — double-checked locking</span>
+<span class="kw">class</span> <span class="cl">SafeSingleton</span> {
+    <span class="kw">private static volatile</span> instance: SafeSingleton | <span class="kw">null</span> = <span class="kw">null</span>;
+    <span class="kw">private static</span> mutex = <span class="kw">new</span> <span class="cl">Mutex</span>();
+
+    <span class="kw">static</span> <span class="kw">async</span> <span class="fn">getInstance</span>(): <span class="kw">Promise</span>&lt;SafeSingleton&gt; {
+        <span class="kw">if</span> (!SafeSingleton.instance) {
+            <span class="kw">await</span> SafeSingleton.mutex.<span class="fn">acquire</span>();
+            <span class="kw">try</span> {
+                <span class="kw">if</span> (!SafeSingleton.instance) {  <span class="cm">// double-check</span>
+                    SafeSingleton.instance = <span class="kw">new</span> <span class="cl">SafeSingleton</span>();
+                }
+            } <span class="kw">finally</span> {
+                SafeSingleton.mutex.<span class="fn">release</span>();
+            }
+        }
+        <span class="kw">return</span> SafeSingleton.instance;
+    }
+}
+
+<span class="cm">// Thread-safe parking spot booking</span>
+<span class="kw">class</span> <span class="cl">ParkingSpot</span> {
+    <span class="kw">private</span> mutex = <span class="kw">new</span> <span class="cl">Mutex</span>();
+
+    <span class="kw">async</span> <span class="fn">book</span>(vehicle: Vehicle): <span class="kw">Promise</span>&lt;<span class="kw">boolean</span>&gt; {
+        <span class="kw">const</span> release = <span class="kw">await</span> <span class="kv">this</span>.mutex.<span class="fn">acquire</span>();
+        <span class="kw">try</span> {
+            <span class="kw">if</span> (!<span class="kv">this</span>.<span class="fn">isAvailable</span>()) <span class="kw">return false</span>; <span class="cm">// atomic check</span>
+            <span class="kv">this</span>.<span class="fn">park</span>(vehicle);  <span class="cm">// atomic update</span>
+            <span class="kw">return true</span>;
+        } <span class="kw">finally</span> {
+            release();
+        }
+    }
+}</pre>
+
+  <div class="warn"><div class="warn-label">INTERVIEW TIP — CONCURRENCY</div><p>You don't need to implement actual threading. Say: "I'd make the booking method synchronized / use a mutex here to prevent double-booking." That's enough to show awareness. Mention: immutable objects are inherently thread-safe, concurrent collections, and that Singleton needs double-checked locking.</p></div>
+</section>
+
+<!-- =================== EXTENSIBILITY =================== -->
+<section class="section" id="extensibility">
+  <span class="section-badge badge-key">FREQUENTLY TESTED</span>
+  <h2>⑨ Extensibility</h2>
+  <p class="tagline">Design that can grow without breaking. The hallmark of senior engineers.</p>
+
+  <div class="card">
+    <p><strong>Key techniques:</strong> Prefer composition over inheritance. Code to interfaces. Use the Strategy/Plugin pattern for variable behaviour. Avoid hardcoding — use configuration, enums, or factories.</p>
+  </div>
+
+<pre><span class="cm">// Example: Extensible discount system</span>
+<span class="cm">// ❌ Hard to extend — every new discount type = modify this</span>
+<span class="kw">function</span> <span class="fn">applyDiscount</span>(cart, discountType) {
+    <span class="kw">if</span> (discountType === <span class="st">'FLAT'</span>) <span class="kw">return</span> cart.total - <span class="nm">50</span>;
+    <span class="kw">if</span> (discountType === <span class="st">'PCT'</span>)  <span class="kw">return</span> cart.total * <span class="nm">0.9</span>;
+    <span class="cm">// adding new discount = modify this function ❌</span>
+}
+
+<span class="cm">// ✅ Extensible — add new discounts without changing existing code</span>
+<span class="kw">interface</span> <span class="cl">DiscountStrategy</span> {
+    <span class="fn">apply</span>(total: <span class="kw">number</span>): <span class="kw">number</span>;
+}
+<span class="kw">class</span> <span class="cl">FlatDiscount</span>       <span class="kw">implements</span> <span class="cl">DiscountStrategy</span> {
+    <span class="kw">constructor</span>(<span class="kw">private</span> amount: <span class="kw">number</span>) {}
+    <span class="fn">apply</span>(total: <span class="kw">number</span>) { <span class="kw">return</span> total - <span class="kv">this</span>.amount; }
+}
+<span class="kw">class</span> <span class="cl">PercentageDiscount</span>  <span class="kw">implements</span> <span class="cl">DiscountStrategy</span> {
+    <span class="kw">constructor</span>(<span class="kw">private</span> pct: <span class="kw">number</span>) {}
+    <span class="fn">apply</span>(total: <span class="kw">number</span>) { <span class="kw">return</span> total * (<span class="nm">1</span> - <span class="kv">this</span>.pct); }
+}
+<span class="cm">// New discount? Just a new class. Zero impact on existing code. ✅</span>
+<span class="kw">class</span> <span class="cl">BuyOneGetOneDiscount</span> <span class="kw">implements</span> <span class="cl">DiscountStrategy</span> {
+    <span class="fn">apply</span>(total: <span class="kw">number</span>) { <span class="kw">return</span> total / <span class="nm">2</span>; }
+}
+<span class="kw">class</span> <span class="cl">Cart</span> {
+    <span class="kw">private</span> discountStrategy: <span class="cl">DiscountStrategy</span>;
+    <span class="fn">setDiscount</span>(s: DiscountStrategy) { <span class="kv">this</span>.discountStrategy = s; }
+    <span class="fn">getTotal</span>() { <span class="kw">return</span> <span class="kv">this</span>.discountStrategy.<span class="fn">apply</span>(<span class="kv">this</span>.subtotal); }
+}</pre>
+</section>
+
+<!-- =================== TESTABILITY =================== -->
+<section class="section" id="testability">
+  <span class="section-badge badge-key">FREQUENTLY TESTED</span>
+  <h2>⑩ Design for Testability</h2>
+  <p class="tagline">Good design is testable design. Dependency injection is the main tool.</p>
+
+<pre><span class="cm">// ❌ HARD TO TEST — creates dependencies internally</span>
+<span class="kw">class</span> <span class="cl">OrderService</span> {
+    <span class="kw">private</span> db     = <span class="kw">new</span> <span class="cl">MySQL</span>();      <span class="cm">// can't mock</span>
+    <span class="kw">private</span> emailer = <span class="kw">new</span> <span class="cl">Sendgrid</span>(); <span class="cm">// can't mock</span>
+    <span class="kw">private</span> logger  = <span class="kw">new</span> <span class="cl">FileLogger</span>(); <span class="cm">// can't mock</span>
+}
+
+<span class="cm">// ✅ EASY TO TEST — inject dependencies (Dependency Inversion)</span>
+<span class="kw">class</span> <span class="cl">OrderService</span> {
+    <span class="kw">constructor</span>(
+        <span class="kw">private</span> db:      <span class="cl">Database</span>,       <span class="cm">// interface — inject any impl</span>
+        <span class="kw">private</span> emailer: <span class="cl">EmailSender</span>,   <span class="cm">// interface — inject mock in tests</span>
+        <span class="kw">private</span> logger:  <span class="cl">Logger</span>          <span class="cm">// interface — inject silent logger</span>
+    ) {}
+}
+
+<span class="cm">// In production:</span>
+<span class="kw">const</span> svc = <span class="kw">new</span> <span class="cl">OrderService</span>(<span class="kw">new</span> <span class="cl">MySQL</span>(), <span class="kw">new</span> <span class="cl">Sendgrid</span>(), <span class="kw">new</span> <span class="cl">FileLogger</span>());
+
+<span class="cm">// In tests — NO real DB, NO real emails sent:</span>
+<span class="kw">const</span> svc = <span class="kw">new</span> <span class="cl">OrderService</span>(<span class="kw">new</span> <span class="cl">MockDB</span>(), <span class="kw">new</span> <span class="cl">MockEmail</span>(), <span class="kw">new</span> <span class="cl">SilentLogger</span>());</pre>
+</section>
+
+<!-- =================== ENUMS =================== -->
+<section class="section" id="enums">
+  <span class="section-badge badge-key">FREQUENTLY TESTED</span>
+  <h2>⑪ Enums, Constants & Config Design</h2>
+  <p class="tagline">How to model states, types, and configuration cleanly.</p>
+
+<pre><span class="cm">// ✅ Use enums for fixed, known states</span>
+<span class="kw">enum</span> <span class="cl">OrderStatus</span> {
+    PENDING   = <span class="st">'PENDING'</span>,
+    CONFIRMED = <span class="st">'CONFIRMED'</span>,
+    SHIPPED   = <span class="st">'SHIPPED'</span>,
+    DELIVERED = <span class="st">'DELIVERED'</span>,
+    CANCELLED = <span class="st">'CANCELLED'</span>
+}
+<span class="kw">enum</span> <span class="cl">UserRole</span> { GUEST, USER, MODERATOR, ADMIN }
+
+<span class="cm">// ✅ Config object pattern — centralised, type-safe</span>
+<span class="kw">class</span> <span class="cl">AppConfig</span> {
+    <span class="kw">private static</span> instance: <span class="cl">AppConfig</span>;
+    <span class="kw">readonly</span> MAX_RETRY_COUNT    = <span class="nm">3</span>;
+    <span class="kw">readonly</span> SESSION_TIMEOUT_MS = <span class="nm">30</span> * <span class="nm">60</span> * <span class="nm">1000</span>;
+    <span class="kw">readonly</span> MAX_FILE_SIZE_MB   = <span class="nm">10</span>;
+    <span class="kw">readonly</span> SUPPORTED_FORMATS  = [<span class="st">'pdf'</span>, <span class="st">'png'</span>, <span class="st">'jpg'</span>] <span class="kw">as const</span>;
+    <span class="kw">private constructor</span>() {}
+    <span class="kw">static</span> <span class="fn">getInstance</span>() { <span class="cm">/* Singleton */</span> }
+}
+
+<span class="cm">// ✅ Type-safe state transitions using enums</span>
+<span class="kw">class</span> <span class="cl">Order</span> {
+    <span class="kw">private</span> status = OrderStatus.PENDING;
+
+    <span class="fn">confirm</span>() {
+        <span class="kw">if</span> (<span class="kv">this</span>.status !== OrderStatus.PENDING) <span class="kw">throw new</span> <span class="cl">Error</span>(<span class="st">"Can only confirm pending orders"</span>);
+        <span class="kv">this</span>.status = OrderStatus.CONFIRMED;
+    }
+    <span class="fn">ship</span>() {
+        <span class="kw">if</span> (<span class="kv">this</span>.status !== OrderStatus.CONFIRMED) <span class="kw">throw new</span> <span class="cl">Error</span>(<span class="st">"Can only ship confirmed orders"</span>);
+        <span class="kv">this</span>.status = OrderStatus.SHIPPED;
+    }
+}</pre>
+</section>
+
+<!-- =================== ERRORS =================== -->
+<section class="section" id="errors">
+  <span class="section-badge badge-plus">SENIOR LEVEL</span>
+  <h2>⑫ Error Handling Design</h2>
+  <p class="tagline">Custom exceptions make systems more readable, debuggable, and maintainable.</p>
+
+<pre><span class="cm">// Custom exception hierarchy</span>
+<span class="kw">class</span> <span class="cl">AppError</span> <span class="kw">extends</span> <span class="cl">Error</span> {
+    <span class="kw">constructor</span>(<span class="kw">public</span> code: string, message: string, <span class="kw">public</span> statusCode: <span class="kw">number</span> = <span class="nm">500</span>) {
+        <span class="kw">super</span>(message);
+        <span class="kv">this</span>.name = <span class="kv">this</span>.constructor.name;
+    }
+}
+<span class="kw">class</span> <span class="cl">NotFoundError</span>    <span class="kw">extends</span> <span class="cl">AppError</span> {
+    <span class="kw">constructor</span>(resource: string) { <span class="kw">super</span>(<span class="st">'NOT_FOUND'</span>, <span class="st">`</span><span class="kv">${resource}</span><span class="st"> not found`</span>, <span class="nm">404</span>); }
+}
+<span class="kw">class</span> <span class="cl">ValidationError</span>  <span class="kw">extends</span> <span class="cl">AppError</span> {
+    <span class="kw">constructor</span>(field: string, msg: string) { <span class="kw">super</span>(<span class="st">'VALIDATION_ERROR'</span>, <span class="st">`</span><span class="kv">${field}</span><span class="st">: </span><span class="kv">${msg}</span><span class="st">`</span>, <span class="nm">400</span>); }
+}
+<span class="kw">class</span> <span class="cl">InsufficientFundsError</span> <span class="kw">extends</span> <span class="cl">AppError</span> {
+    <span class="kw">constructor</span>(available: <span class="kw">number</span>, required: <span class="kw">number</span>) {
+        <span class="kw">super</span>(<span class="st">'INSUFFICIENT_FUNDS'</span>, <span class="st">`Need </span><span class="kv">${required}</span><span class="st">, have </span><span class="kv">${available}</span><span class="st">`</span>, <span class="nm">402</span>);
+    }
+}
+<span class="cm">// Usage — callers know exactly what error type to catch</span>
+<span class="kw">try</span> {
+    account.<span class="fn">withdraw</span>(<span class="nm">1000</span>);
+} <span class="kw">catch</span> (e) {
+    <span class="kw">if</span> (e <span class="kw">instanceof</span> InsufficientFundsError) <span class="cm">/* show balance error */</span>
+    <span class="kw">if</span> (e <span class="kw">instanceof</span> ValidationError)       <span class="cm">/* show field error */</span>
+}</pre>
+</section>
+
+<!-- =================== EVENTS =================== -->
+<section class="section" id="events">
+  <span class="section-badge badge-plus">SENIOR LEVEL</span>
+  <h2>⑬ Event-Driven Design</h2>
+  <p class="tagline">Decouple systems through events. Publishers don't know their subscribers.</p>
+
+<pre><span class="cm">// Event Bus — central hub for events</span>
+<span class="kw">type</span> EventHandler&lt;T&gt; = (data: T) => <span class="kw">void</span>;
+
+<span class="kw">class</span> <span class="cl">EventBus</span> {
+    <span class="kw">private static</span> instance: EventBus;
+    <span class="kw">private</span> handlers = <span class="kw">new</span> <span class="cl">Map</span>&lt;string, EventHandler&lt;<span class="kw">any</span>&gt;[]&gt;();
+
+    <span class="fn">subscribe</span>&lt;T&gt;(event: string, handler: EventHandler&lt;T&gt;) {
+        <span class="kw">if</span> (!<span class="kv">this</span>.handlers.<span class="fn">has</span>(event)) <span class="kv">this</span>.handlers.<span class="fn">set</span>(event, []);
+        <span class="kv">this</span>.handlers.<span class="fn">get</span>(event)!.<span class="fn">push</span>(handler);
+    }
+    <span class="fn">publish</span>&lt;T&gt;(event: string, data: T) {
+        <span class="kv">this</span>.handlers.<span class="fn">get</span>(event)?.forEach(h => h(data));
+    }
+}
+
+<span class="cm">// Usage — completely decoupled</span>
+<span class="kw">const</span> bus = EventBus.<span class="fn">getInstance</span>();
+
+<span class="cm">// Subscriber 1: Email service (doesn't know about OrderService)</span>
+bus.<span class="fn">subscribe</span>&lt;Order&gt;(<span class="st">'order.placed'</span>, order => emailService.<span class="fn">sendConfirmation</span>(order));
+
+<span class="cm">// Subscriber 2: Inventory (doesn't know about OrderService)</span>
+bus.<span class="fn">subscribe</span>&lt;Order&gt;(<span class="st">'order.placed'</span>, order => inventory.<span class="fn">reduce</span>(order.items));
+
+<span class="cm">// Publisher: OrderService (doesn't know about Email or Inventory)</span>
+<span class="kw">class</span> <span class="cl">OrderService</span> {
+    <span class="fn">placeOrder</span>(order: Order) {
+        <span class="kv">this</span>.db.<span class="fn">save</span>(order);
+        bus.<span class="fn">publish</span>(<span class="st">'order.placed'</span>, order); <span class="cm">// fire and forget</span>
+    }
+}</pre>
+</section>
+
+<!-- =================== SERVICE =================== -->
+<section class="section" id="service">
+  <span class="section-badge badge-plus">SENIOR LEVEL</span>
+  <h2>⑭ Service & Repository Layer</h2>
+  <p class="tagline">Standard layered architecture pattern used in almost every real system.</p>
+
+<pre><span class="cm">// Layered architecture: Controller → Service → Repository → DB</span>
+
+<span class="cm">// Repository — data access ONLY</span>
+<span class="kw">interface</span> <span class="cl">UserRepository</span> {
+    <span class="fn">findById</span>(id: string): User | <span class="kw">null</span>;
+    <span class="fn">findByEmail</span>(email: string): User | <span class="kw">null</span>;
+    <span class="fn">save</span>(user: User): User;
+    <span class="fn">delete</span>(id: string): <span class="kw">void</span>;
+}
+<span class="kw">class</span> <span class="cl">MySQLUserRepository</span> <span class="kw">implements</span> <span class="cl">UserRepository</span> { <span class="cm">/* SQL queries */</span> }
+<span class="kw">class</span> <span class="cl">MongoUserRepository</span> <span class="kw">implements</span> <span class="cl">UserRepository</span> { <span class="cm">/* MongoDB queries */</span> }
+
+<span class="cm">// Service — business logic ONLY</span>
+<span class="kw">class</span> <span class="cl">UserService</span> {
+    <span class="kw">constructor</span>(
+        <span class="kw">private</span> repo:    UserRepository,  <span class="cm">// injected — swappable</span>
+        <span class="kw">private</span> emailer: EmailService
+    ) {}
+
+    <span class="fn">register</span>(email: string, password: string): User {
+        <span class="kw">if</span> (<span class="kv">this</span>.repo.<span class="fn">findByEmail</span>(email)) <span class="kw">throw new</span> <span class="cl">ValidationError</span>(<span class="st">'email'</span>, <span class="st">'already exists'</span>);
+        <span class="kw">const</span> hashedPwd = bcrypt.<span class="fn">hash</span>(password);
+        <span class="kw">const</span> user = <span class="kv">this</span>.repo.<span class="fn">save</span>(<span class="kw">new</span> <span class="cl">User</span>(email, hashedPwd));
+        <span class="kv">this</span>.emailer.<span class="fn">sendWelcome</span>(user);
+        <span class="kw">return</span> user;
+    }
+}
+<span class="cm">// Controller just orchestrates — no business logic</span>
+<span class="kw">class</span> <span class="cl">UserController</span> {
+    <span class="kw">constructor</span>(<span class="kw">private</span> userService: UserService) {}
+    <span class="fn">handleRegister</span>(req, res) {
+        <span class="kw">const</span> user = <span class="kv">this</span>.userService.<span class="fn">register</span>(req.body.email, req.body.password);
+        res.<span class="fn">json</span>(user);
+    }
+}</pre>
+</section>
+
+<!-- =================== STATE MACHINE =================== -->
+<section class="section" id="state">
+  <span class="section-badge badge-plus">SENIOR LEVEL</span>
+  <h2>⑮ State Machines</h2>
+  <p class="tagline">Model entities that transition between well-defined states. Essential for orders, tickets, vending machines.</p>
+
+<pre><span class="cm">// Vending Machine — classic state machine LLD problem</span>
+<span class="kw">interface</span> <span class="cl">VendingMachineState</span> {
+    <span class="fn">insertCoin</span>(machine: VendingMachine, amount: <span class="kw">number</span>): <span class="kw">void</span>;
+    <span class="fn">selectItem</span>(machine: VendingMachine, item: string): <span class="kw">void</span>;
+    <span class="fn">dispense</span>(machine: VendingMachine): <span class="kw">void</span>;
+    <span class="fn">cancel</span>(machine: VendingMachine): <span class="kw">void</span>;
+}
+
+<span class="kw">class</span> <span class="cl">IdleState</span> <span class="kw">implements</span> <span class="cl">VendingMachineState</span> {
+    <span class="fn">insertCoin</span>(m, amount) { m.<span class="fn">addBalance</span>(amount); m.<span class="fn">setState</span>(m.hasItemState); }
+    <span class="fn">selectItem</span>(m, item)   { <span class="kw">throw new</span> <span class="cl">Error</span>(<span class="st">"Insert coin first"</span>); }
+    <span class="fn">dispense</span>(m)           { <span class="kw">throw new</span> <span class="cl">Error</span>(<span class="st">"Insert coin first"</span>); }
+    <span class="fn">cancel</span>(m)             { console.<span class="fn">log</span>(<span class="st">"Nothing to cancel"</span>); }
+}
+<span class="kw">class</span> <span class="cl">HasCoinState</span> <span class="kw">implements</span> <span class="cl">VendingMachineState</span> {
+    <span class="fn">insertCoin</span>(m, amount) { m.<span class="fn">addBalance</span>(amount); }
+    <span class="fn">selectItem</span>(m, item)   { m.<span class="fn">setSelectedItem</span>(item); m.<span class="fn">setState</span>(m.itemSelectedState); }
+    <span class="fn">dispense</span>(m)           { <span class="kw">throw new</span> <span class="cl">Error</span>(<span class="st">"Select item first"</span>); }
+    <span class="fn">cancel</span>(m)             { m.<span class="fn">refund</span>(); m.<span class="fn">setState</span>(m.idleState); }
+}
+<span class="kw">class</span> <span class="cl">VendingMachine</span> {
+    idleState        = <span class="kw">new</span> <span class="cl">IdleState</span>();
+    hasItemState     = <span class="kw">new</span> <span class="cl">HasCoinState</span>();
+    itemSelectedState = <span class="cm">/* ... */</span>;
+    <span class="kw">private</span> currentState: VendingMachineState = <span class="kv">this</span>.idleState;
+    <span class="kw">private</span> balance = <span class="nm">0</span>;
+
+    <span class="fn">setState</span>(state: VendingMachineState) { <span class="kv">this</span>.currentState = state; }
+    <span class="fn">addBalance</span>(n: <span class="kw">number</span>) { <span class="kv">this</span>.balance += n; }
+    <span class="fn">insertCoin</span>(amount: <span class="kw">number</span>) { <span class="kv">this</span>.currentState.<span class="fn">insertCoin</span>(<span class="kv">this</span>, amount); }
+    <span class="fn">selectItem</span>(item: string)    { <span class="kv">this</span>.currentState.<span class="fn">selectItem</span>(<span class="kv">this</span>, item); }
+    <span class="fn">dispense</span>()                  { <span class="kv">this</span>.currentState.<span class="fn">dispense</span>(<span class="kv">this</span>); }
+}</pre>
+</section>
+
+<!-- =================== APPROACH =================== -->
+<section class="section" id="approach">
+  <h2>How to Approach Any LLD Interview</h2>
+  <p class="tagline">A proven 5-step framework. Use this in every single LLD interview.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>Clarify Requirements (2–3 min)</h4>
+        <p>Ask: What are the core features? Any scale constraints? Who are the actors? What should I focus on?<br>
+        <em style="color:var(--teal)">Say: "Before I design, let me clarify a few things…"</em></p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>Identify Core Classes (3–5 min)</h4>
+        <p>Use noun-verb extraction. List all entities, their attributes and behaviours. Don't start coding yet.<br>
+        <em style="color:var(--teal)">Say: "Let me identify the main classes first…"</em></p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>Define Relationships (2–3 min)</h4>
+        <p>Draw the UML. Show inheritance, composition, associations. Talk through your choices.<br>
+        <em style="color:var(--teal)">Say: "ParkingLot HAS floors — that's composition. Floor HAS spots…"</em></p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h4>Apply Design Patterns (5–10 min)</h4>
+        <p>Identify which patterns apply. Singleton for the lot. Strategy for fee calculation. Factory for vehicles.<br>
+        <em style="color:var(--teal)">Say: "I'd use the Strategy pattern here because the fee calculation varies…"</em></p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <h4>Code Core Classes (10–15 min)</h4>
+        <p>Implement the key classes. Show interfaces, enums, key methods. Apply SOLID as you go.<br>
+        <em style="color:var(--teal)">Say: "I'll start with the core entities and then the service layer…"</em></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip"><div class="tip-label">ALWAYS MENTION THESE — interviewers love hearing them</div><p>
+  → "I'd make this extensible by using an interface here, so we can add new types without modifying existing code."<br>
+  → "This should be a Singleton because we only need one instance throughout the system."<br>
+  → "I'd use the Observer pattern here so the order service doesn't need to know about email/SMS."<br>
+  → "This field should be private with a getter — encapsulation."<br>
+  → "I'd inject this dependency rather than creating it here, for testability."
+  </p></div>
+</section>
+
+<!-- =================== PROBLEMS =================== -->
+<section class="section" id="problems">
+  <h2>🎯 Practice Problems</h2>
+  <p class="tagline">Master these 15 problems and you can solve ANY LLD question. Each one tests different patterns and principles.</p>
+
+  <h3>Tier 1 — Foundation (solve these first)</h3>
+
+  <div class="problem">
+    <div class="prob-title">1. Parking Lot System</div>
+    <div class="prob-entities">Entities: ParkingLot, Floor, Spot, Vehicle (Car/Bike/Truck), Ticket, FeeCalculator</div>
+    <div class="prob-pattern">Patterns: Singleton (ParkingLot), Strategy (fee calculation), Factory (vehicles)</div>
+    <p style="font-size:13px;color:var(--muted);margin-top:6px">Why: Tests multi-level hierarchy, enums, spot booking with concurrency concern, state management.</p>
+  </div>
+
+  <div class="problem">
+    <div class="prob-title">2. Library Management System</div>
+    <div class="prob-entities">Entities: Library, Book, BookItem, Member, Librarian, BookLending, Reservation, Fine</div>
+    <div class="prob-pattern">Patterns: Singleton (catalog), Observer (reservation notifications), State (book availability)</div>
+    <p style="font-size:13px;color:var(--muted);margin-top:6px">Why: Tests relationships between user roles, date-based logic, reservation/waitlist queue design.</p>
+  </div>
+
+  <div class="problem">
+    <div class="prob-title">3. ATM Machine</div>
+    <div class="prob-entities">Entities: ATM, Card, Account, Transaction, CashDispenser, CardReader, Screen, Keypad</div>
+    <div class="prob-pattern">Patterns: State (idle→card inserted→PIN→transaction), Singleton (bank connection), Chain of Responsibility (auth)</div>
+    <p style="font-size:13px;color:var(--muted);margin-top:6px">Why: Classic state machine. Teaches hardware abstraction, transaction rollback, concurrency on account balance.</p>
+  </div>
+
+  <div class="problem">
+    <div class="prob-title">4. Vending Machine</div>
+    <div class="prob-entities">Entities: VendingMachine, Item, Inventory, CoinSlot, Display, ItemDispenser</div>
+    <div class="prob-pattern">Patterns: State (idle→coinInserted→itemSelected→dispensing), Singleton, Observer</div>
+    <p style="font-size:13px;color:var(--muted);margin-top:6px">Why: Perfect state machine exercise. Covers invalid transitions, refund logic, inventory management.</p>
+  </div>
+
+  <div class="problem">
+    <div class="prob-title">5. Online Shopping Cart</div>
+    <div class="prob-entities">Entities: Cart, Product, CartItem, User, Coupon, PriceCalculator, DiscountStrategy</div>
+    <div class="prob-pattern">Patterns: Strategy (discounts), Observer (price change alerts), Decorator (add-ons)</div>
+    <p style="font-size:13px;color:var(--muted);margin-top:6px">Why: Tests extensible discount design, coupon stacking, price calculation strategies.</p>
+  </div>
+
+  <h3>Tier 2 — Intermediate (for FAANG-level)</h3>
+
+  <div class="problem">
+    <div class="prob-title">6. Hotel Booking System</div>
+    <div class="prob-entities">Entities: Hotel, Room, RoomType, Booking, Guest, Payment, Invoice, Amenity</div>
+    <div class="prob-pattern">Patterns: Strategy (pricing — weekday/weekend/season), Factory (room types), Builder (booking with options)</div>
+    <p style="font-size:13px;color:var(--muted);margin-top:6px">Why: Tests date range conflicts, dynamic pricing, overbooking prevention with concurrent bookings.</p>
+  </div>
+
+  <div class="problem">
+    <div class="prob-title">7. Elevator System</div>
+    <div class="prob-entities">Entities: ElevatorSystem, Elevator, Floor, Request, ElevatorController, Door, Button</div>
+    <div class="prob-pattern">Patterns: Strategy (scheduling — FCFS/SCAN), State (idle/moving/doorOpen), Observer (floor arrivals)</div>
+    <p style="font-size:13px;color:var(--muted);margin-top:6px">Why: Complex scheduling algorithm design. Multiple elevators, direction, optimal assignment.</p>
+  </div>
+
+  <div class="problem">
+    <div class="prob-title">8. Chess Game</div>
+    <div class="prob-entities">Entities: Game, Board, Cell, Piece (King/Queen/Rook/Bishop/Knight/Pawn), Player, Move</div>
+    <div class="prob-pattern">Patterns: Strategy (piece movement), Command (moves with undo), Memento (game state snapshot)</div>
+    <p style="font-size:13px;color:var(--muted);margin-top:6px">Why: Rich inheritance hierarchy. Polymorphic move validation. Undo/redo with Command pattern.</p>
+  </div>
+
+  <div class="problem">
+    <div class="prob-title">9. Ride-Sharing App (Uber)</div>
+    <div class="prob-entities">Entities: User, Driver, Trip, Vehicle, Location, Fare, TripStatus, PaymentMethod</div>
+    <div class="prob-pattern">Patterns: Strategy (fare calculation, driver matching), Observer (real-time location updates), State (trip lifecycle)</div>
+    <p style="font-size:13px;color:var(--muted);margin-top:6px">Why: Tests real-time matching, surge pricing strategy, trip state machine, rating system.</p>
+  </div>
+
+  <div class="problem">
+    <div class="prob-title">10. Food Delivery System (Swiggy)</div>
+    <div class="prob-entities">Entities: Restaurant, Menu, FoodItem, Order, Customer, DeliveryPartner, Tracking, Review</div>
+    <div class="prob-pattern">Patterns: Observer (order updates to customer/restaurant/delivery), Strategy (delivery assignment), Facade (OrderFacade)</div>
+    <p style="font-size:13px;color:var(--muted);margin-top:6px">Why: Multi-party notification, order state machine, delivery routing, real-time tracking design.</p>
+  </div>
+
+  <h3>Tier 3 — Advanced (senior/staff engineer)</h3>
+
+  <div class="problem">
+    <div class="prob-title">11. Logging Framework</div>
+    <div class="prob-entities">Entities: Logger, LogLevel, LogRecord, Appender (File/Console/DB), Formatter, Filter</div>
+    <div class="prob-pattern">Patterns: Singleton (Logger), Chain of Responsibility (log level filtering), Strategy (formatting), Composite (multi-appender)</div>
+    <p style="font-size:13px;color:var(--muted);margin-top:6px">Why: Tests building a framework (not an app). Chain of Responsibility for log level propagation.</p>
+  </div>
+
+  <div class="problem">
+    <div class="prob-title">12. Cache System (LRU Cache)</div>
+    <div class="prob-entities">Entities: Cache, CacheEntry, EvictionPolicy, CacheStats, DoublyLinkedList, HashMap</div>
+    <div class="prob-pattern">Patterns: Strategy (eviction — LRU/LFU/FIFO), Decorator (add stats/logging to cache), Proxy (lazy loading)</div>
+    <p style="font-size:13px;color:var(--muted);margin-top:6px">Why: Tests data structure design within OOP. Eviction strategy pattern. Thread safety discussion.</p>
+  </div>
+
+  <div class="problem">
+    <div class="prob-title">13. Notification Service</div>
+    <div class="prob-entities">Entities: NotificationService, Notification, Channel (Email/SMS/Push), Template, User, Preference</div>
+    <div class="prob-pattern">Patterns: Factory (channel creation), Strategy (channel selection), Template Method (notification flow), Observer</div>
+    <p style="font-size:13px;color:var(--muted);margin-top:6px">Why: Tests multi-channel design, user preferences, retry logic, rate limiting design.</p>
+  </div>
+
+  <div class="problem">
+    <div class="prob-title">14. Task Management System (Jira)</div>
+    <div class="prob-entities">Entities: Project, Sprint, Task, User, Comment, Attachment, Label, Priority, WorkflowState</div>
+    <div class="prob-pattern">Patterns: State (task workflow), Observer (assignment/comment notifications), Command (task actions with history), Builder (task creation)</div>
+    <p style="font-size:13px;color:var(--muted);margin-top:6px">Why: Custom workflow state machines, audit trail with Command pattern, role-based access control.</p>
+  </div>
+
+  <div class="problem">
+    <div class="prob-title">15. Rate Limiter</div>
+    <div class="prob-entities">Entities: RateLimiter, Client, Request, TokenBucket, SlidingWindowCounter, Config</div>
+    <div class="prob-pattern">Patterns: Strategy (algorithm — token bucket/leaky bucket/sliding window), Singleton, Decorator (add rate limiting to existing service)</div>
+    <p style="font-size:13px;color:var(--muted);margin-top:6px">Why: Pure algorithm design within OOP. Thread safety critical. Extensible for different algorithms.</p>
+  </div>
+
+  <h3>Problem → Pattern Quick Reference</h3>
+  <table>
+    <tr><th>If you see…</th><th>Think pattern…</th><th>Why</th></tr>
+    <tr><td>Multiple payment/discount/algorithm types</td><td>Strategy</td><td>Swap algorithm at runtime</td></tr>
+    <tr><td>Notifications to multiple systems</td><td>Observer / Event Bus</td><td>Decouple publisher from subscribers</td></tr>
+    <tr><td>Object that goes through phases/states</td><td>State Machine</td><td>Prevent invalid transitions</td></tr>
+    <tr><td>Need one instance globally</td><td>Singleton</td><td>Shared resource, controlled access</td></tr>
+    <tr><td>Complex object with many optional parts</td><td>Builder</td><td>Readable construction</td></tr>
+    <tr><td>Creating different types of same concept</td><td>Factory</td><td>Centralise creation logic</td></tr>
+    <tr><td>Add features to object dynamically</td><td>Decorator</td><td>Avoid class explosion from subclassing</td></tr>
+    <tr><td>Simplify complex subsystem</td><td>Facade</td><td>Hide complexity behind simple API</td></tr>
+    <tr><td>Undo/redo required</td><td>Command</td><td>Encapsulate action as object</td></tr>
+    <tr><td>Third-party library integration</td><td>Adapter</td><td>Wrap incompatible interface</td></tr>
+  </table>
+
+  <div class="tip" style="margin-top:1.5rem">
+    <div class="tip-label">FINAL ADVICE</div>
+    <p>
+    <strong>Practice order:</strong> Parking Lot → Library → ATM → Elevator → Chess → Uber → Jira. Do each one without hints first, then compare.<br><br>
+    <strong>Time yourself:</strong> In a real interview you have 30–45 minutes. Practice finishing a basic design in 20 minutes.<br><br>
+    <strong>Think out loud:</strong> Interviewers care about your thought process, not just the final design. Narrate every decision.<br><br>
+    <strong>Always mention:</strong> "This follows the Open/Closed Principle because…", "I'm applying the Strategy pattern here because…", "I'd make this thread-safe using a mutex on…"
+    </p>
+  </div>
+</section>
+
+</main>
+
+<script>
+function scrollTo(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+window.addEventListener('scroll', () => {
+  const scrollPct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+  document.getElementById('prog').style.width = scrollPct + '%';
+  document.getElementById('sidebar-prog').style.width = scrollPct + '%';
+
+  const navItems = document.querySelectorAll('.nav-item');
+  const sections = document.querySelectorAll('.section');
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) current = s.id;
+  });
+  navItems.forEach(item => {
+    const fn = item.getAttribute('onclick') || '';
+    const id = fn.match(/'([^']+)'/)?.[1];
+    item.classList.toggle('active', id === current);
+  });
+});
+</script>
+</body>
+</html>
